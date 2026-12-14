@@ -104,6 +104,14 @@
 }
 
 /* OPPSUMMERING + KNAPP – fast nederst på skjermen på mobil */
+
+/* på mobil og nettbrett: felt man tabber til havner over baren, ikke under den */
+@media (max-width: 59.99rem) {
+  html {
+    scroll-padding-bottom: 9rem;
+  }
+}
+
 .checkout-bar {
   position: sticky;
   bottom: 0;

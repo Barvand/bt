@@ -44,6 +44,25 @@
   gap: 0.25rem;
 }
 
+/* mobil: samme innhold, litt mindre luft */
+@media (max-width: 39.99rem) {
+  .why {
+    padding: 2rem 0;
+  }
+
+  .why .section-head {
+    margin-bottom: 1rem;
+  }
+
+  .why-grid {
+    gap: 1rem;
+  }
+
+  .why-item {
+    padding-top: 0.75rem;
+  }
+}
+
 @media (min-width: 40rem) {
   .why-grid {
     grid-template-columns: repeat(3, 1fr);

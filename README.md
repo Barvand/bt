@@ -6,7 +6,7 @@ En responsiv prototype av en ny abonnementsside for Bergens Tidende (BT), utvikl
 
 ## Om prosjektet
 
-Målet er å gjøre det enklere for kunden å finne og velge riktig abonnement, samtidig som eksisterende produkter, tilbud og valgmuligheter beholdes.
+Målet er å gjøre det enklere for kunden å finne og velge riktig abonnement, samtidig som alle abonnementsproduktene og valgmulighetene beholdes.
 
 Dagens abonnementsside gir god informasjon om produktene, men etter min vurdering får kunden relativt lite veiledning i selve valget. Jeg ønsket derfor å skape et tydeligere visuelt hierarki, gjøre produktforskjellene enklere å forstå og samle kjøpsprosessen rundt én tydelig knapp.
 
@@ -35,7 +35,7 @@ Det betyr ikke nødvendigvis at denne aldersgruppen utgjør flertallet av besøk
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Tydeligere produkthierarki**     | Standard fremheves med et blått anbefalingsbanner og er forhåndsvalgt. Målet er å gi kunden et naturlig utgangspunkt uten å begrense valgfriheten.                                  |
 | **Standard i midten på desktop**   | Plasseringen mellom Basis og Full tilgang gjør det enklere å vurdere Standard som et alternativ mellom lav pris og flere fordeler. Dette bygger på hypotesen om kompromisseffekten. |
-| **Tydelige prisforskjeller**       | Kunden ser hva en oppgradering koster og hva den gir: 70 kr mer per måned fra Basis til Standard, og 80 kr mer fra Standard til Full tilgang, før eventuelle rabatter og tillegg.   |
+| **Tydelige prisforskjeller**       | Full tilgang viser hva oppgraderingen koster og hva den gir: 80 kr mer per måned enn Standard, før eventuelle rabatter og tillegg. Basis merkes som laveste månedspris. |
 | **Én tydelig kjøpsknapp**          | Kunden velger abonnement, konfigurerer eventuelle tillegg og går videre. Knappen og prisoppsummeringen følger valget. Målet er å gjøre neste steg tydeligere.                       |
 | **Separate tilleggsvalg**          | E-avis og aldersrabatt er skilt fra produktkortene for å gjøre hovedvalget enklere. Betalte tillegg er ikke forhåndsvalgt.                                                          |
 | **Gradvis visning av informasjon** | På mobil vises de viktigste produktforskjellene og prisene først. Utfyllende fordeler, nyhetskilder og sammenligning kan vises ved behov.                                           |
@@ -51,7 +51,7 @@ Designvalgene er hypoteser som bør valideres, ikke dokumenterte konverteringsfo
 
 Prototypen er bygget med mobil som førsteprioritet.
 
-På mobil vises kompakte abonnementskort med navn, pris og sentrale produktforskjeller. Standard vises først, og det valgte kortet viser flere detaljer. En oppsummering med kjøpsknapp følger produktdelen ved hjelp av `position: sticky`.
+På mobil vises kompakte abonnementskort med navn, pris og sentrale produktforskjeller. Standard vises først, deretter Full tilgang og Basis, slik at oppgraderingen vises før det rimeligere alternativet. Nyhetskildene i Full tilgang vises i en utvidbar seksjon. Det valgte kortet viser flere detaljer. En oppsummering med kjøpsknapp følger produktdelen ved hjelp av `position: sticky`.
 
 På desktop vises Basis, Standard og Full tilgang side om side. CSS Grid og `subgrid` brukes for å holde priser, produktforskjeller og fordeler på linje, slik at abonnementene er lettere å sammenligne.
 
@@ -119,7 +119,8 @@ Bruk av native HTML-elementer gjør det mulig å demonstrere de viktigste intera
 
 ## Avgrensninger
 
-- Prototypen omfatter digitale abonnementer, papiravis, e-avis, ungdomstilbud, øvrige tilbud og produktinformasjon basert på BTs abonnementssider i desember 2026. Priser og vilkår kan endres.
+- Prototypen omfatter digitale abonnementer, papiravis, e-avis, ungdomstilbud og produktinformasjon basert på BTs abonnementssider i desember 2026. Priser og vilkår kan endres.
+- Kampanjen for Full tilgang med The New York Times og lenken til bedriftsabonnement er bevisst utelatt. De er sekundære tilbud som ikke påvirker valget mellom hovedproduktene, og jeg har prioritert å holde fokus på det valget.
 - Rabattprisene er beregnet ut fra oppgitt 50 % rabatt. Avrunding, rabatt på e-avis og eventuell påvirkning på introduksjonspris må bekreftes av BT.
 - Prototypen verifiserer ikke alder, håndterer ikke betaling eller bestillinger og inneholder ikke et reelt eksperimentoppsett. Eventuelle kjøpslenker til BT må behandles som eksterne lenker; integrasjon med kassen og produktkoder må verifiseres.
 - Enkelte produktfordeler og vilkår, blant annet BT Fordel i Full tilgang og papirproduktene, krever ytterligere avklaring.

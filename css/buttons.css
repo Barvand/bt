@@ -15,7 +15,7 @@
   text-align: center;
   text-decoration: none;
   border: 2px solid var(--blue);
-  border-radius: var(--radius);
+  border-radius: var(--button-radius);
   cursor: pointer;
   transition: background-color 0.15s;
 }

@@ -57,8 +57,9 @@
               <legend class="sr-only">Velg digitalt abonnement</legend>
 
               <div class="plans">
-                <!-- STANDARD (først i koden = først på mobil) -->
-                <article class="plan-card plan-standard">
+                <!-- Rekkefølge i koden = mobil og tastatur: Standard, Full tilgang, Basis.
+                     Desktop plasserer kortene Basis – Standard – Full tilgang med grid-column. -->
+                <article class="plan-card plan-standard plan-recommended">
                   <input class="plan-radio" type="radio" name="plan" id="pick-standard" checked />
                   <p class="plan-banner">Anbefalt</p>
                   <h3 class="plan-name"><label for="pick-standard">Standard</label></h3>
@@ -70,34 +71,12 @@
                     <p class="price-renew no-u30">Fornyes automatisk.</p>
                     <p class="price-renew with-u30">50&nbsp;% rabatt for 25–29 år. Fornyes automatisk.</p>
                   </div>
-                  <p class="plan-delta"><strong>+70 kr/md</strong> mot Basis: ekstra bruker</p>
+                  <p class="plan-delta"></p>
                   <ul class="feature-list">
                     <li class="included">Tilgang til alt på bt.no</li>
                     <li class="included">Ekstra bruker</li>
                     <li class="included">BT Fordel</li>
                     <li class="optional">Tillegg: dagens avis som e-avis, +50 kr/md</li>
-                  </ul>
-                  <div class="plan-more"></div>
-                </article>
-
-                <!-- BASIS -->
-                <article class="plan-card plan-basis">
-                  <input class="plan-radio" type="radio" name="plan" id="pick-basis" />
-                  <h3 class="plan-name"><label for="pick-basis">Basis</label></h3>
-                  <p class="plan-for">Alt på bt.no, for deg</p>
-                  <div class="plan-price">
-                    <p class="price-main no-u30"><strong>229 kr</strong>/md.</p>
-                    <p class="price-main with-u30"><s>229</s> <strong>114,50 kr</strong>/md.</p>
-                    <p class="price-sub">Første måned <strong>1 kr.</strong></p>
-                    <p class="price-renew no-u30">Fornyes automatisk.</p>
-                    <p class="price-renew with-u30">50&nbsp;% rabatt for 25–29 år. Fornyes automatisk.</p>
-                  </div>
-                  <p class="plan-delta">Laveste månedspris</p>
-                  <ul class="feature-list">
-                    <li class="included">Tilgang til alt på bt.no</li>
-                    <li class="included">BT Fordel</li>
-                    <li class="excluded">Ekstra bruker</li>
-                    <li class="excluded">Dagens avis som e-avis</li>
                   </ul>
                   <div class="plan-more"></div>
                 </article>
@@ -122,7 +101,7 @@
                   </ul>
                   <details class="plan-more">
                     <summary>Flere nyhetskilder som er med</summary>
-                    <ul class="brand-list">
+                    <ul class="brand-list" aria-label="Nyhetskilder i Full tilgang">
                       <li>E24</li>
                       <li>VG+ Sport</li>
                       <li>Stavanger Aftenblad</li>
@@ -130,6 +109,28 @@
                       <li>Magasin+</li>
                     </ul>
                   </details>
+                </article>
+
+                <!-- BASIS -->
+                <article class="plan-card plan-basis">
+                  <input class="plan-radio" type="radio" name="plan" id="pick-basis" />
+                  <h3 class="plan-name"><label for="pick-basis">Basis</label></h3>
+                  <p class="plan-for">Alt på bt.no, for deg</p>
+                  <div class="plan-price">
+                    <p class="price-main no-u30"><strong>229 kr</strong>/md.</p>
+                    <p class="price-main with-u30"><s>229</s> <strong>114,50 kr</strong>/md.</p>
+                    <p class="price-sub">Første måned <strong>1 kr.</strong></p>
+                    <p class="price-renew no-u30">Fornyes automatisk.</p>
+                    <p class="price-renew with-u30">50&nbsp;% rabatt for 25–29 år. Fornyes automatisk.</p>
+                  </div>
+                  <p class="plan-delta">Laveste månedspris</p>
+                  <ul class="feature-list">
+                    <li class="included">Tilgang til alt på bt.no</li>
+                    <li class="included">BT Fordel</li>
+                    <li class="excluded">Ekstra bruker</li>
+                    <li class="excluded">Dagens avis som e-avis</li>
+                  </ul>
+                  <div class="plan-more"></div>
                 </article>
               </div>
             </fieldset>
@@ -168,14 +169,16 @@
                 <div class="checkout-summary">
                   <p class="show-basis"><strong>Basis</strong> · 1 kr første måned, deretter 229 kr/md</p>
                   <p class="show-basis-u30"><strong>Basis</strong> · 1 kr første måned, deretter <s>229</s> 114,50 kr/md
-                    <small>50&nbsp;% rabatt, 25–29 år</small></p>
+                    <small>50&nbsp;% rabatt, 25–29 år</small>
+                  </p>
                   <p class="show-standard"><strong>Standard</strong> · 1 kr første måned, deretter 299 kr/md</p>
                   <p class="show-standard-u30"><strong>Standard</strong> · 1 kr første måned, deretter <s>299</s> 149,50
                     kr/md <small>50&nbsp;% rabatt, 25–29 år</small></p>
                   <p class="show-standard-eavis"><strong>Standard + e-avis</strong> · 1 kr første måned, deretter 349
                     kr/md</p>
                   <p class="show-standard-eavis-u30"><strong>Standard + e-avis</strong> · 1 kr første måned, deretter
-                    <s>349</s> 174,50 kr/md <small>50&nbsp;% rabatt, 25–29 år</small></p>
+                    <s>349</s> 174,50 kr/md <small>50&nbsp;% rabatt, 25–29 år</small>
+                  </p>
                   <p class="show-full"><strong>Full tilgang</strong> · 79 kr første måned, deretter 379 kr/md</p>
                   <p class="show-full-eavis"><strong>Full tilgang + e-avis</strong> · 79 kr første måned, deretter 429
                     kr/md</p>
@@ -287,6 +290,25 @@
               </p>
 
               <div class="plans plans-two">
+                <!-- STANDARD & UKE (anbefalt, først slik at banneret ikke dekker kortet over på mobil) -->
+                <article class="plan-card plan-recommended">
+                  <input class="plan-radio" type="radio" name="paper-plan" id="pick-week" />
+                  <p class="plan-banner">Anbefalt</p>
+                  <h3 class="plan-name"><label for="pick-week">Standard &amp; uke</label></h3>
+                  <p class="plan-for">Papiravis mandag til lørdag</p>
+                  <div class="plan-price">
+                    <p class="price-main"><strong>829 kr</strong>/md.</p>
+                    <p class="price-sub">Første måned <strong>79 kr.</strong></p>
+                    <p class="price-renew">Fornyes automatisk.</p>
+                  </div>
+                  <ul class="feature-list">
+                    <li class="included">Papiravisen levert hjem mandag til lørdag</li>
+                    <li class="included">Tilgang til alt på bt.no</li>
+                    <li class="included">Ekstra bruker</li>
+                    <li class="included">Dagens avis som e-avis</li>
+                  </ul>
+                </article>
+
                 <article class="plan-card">
                   <input class="plan-radio" type="radio" name="paper-plan" id="pick-weekend" />
                   <h3 class="plan-name"><label for="pick-weekend">Standard &amp; helg</label></h3>
@@ -298,23 +320,6 @@
                   </div>
                   <ul class="feature-list">
                     <li class="included">Papiravisen levert hjem fredag og lørdag</li>
-                    <li class="included">Tilgang til alt på bt.no</li>
-                    <li class="included">Ekstra bruker</li>
-                    <li class="included">Dagens avis som e-avis</li>
-                  </ul>
-                </article>
-
-                <article class="plan-card">
-                  <input class="plan-radio" type="radio" name="paper-plan" id="pick-week" />
-                  <h3 class="plan-name"><label for="pick-week">Standard &amp; uke</label></h3>
-                  <p class="plan-for">Papiravis mandag til lørdag</p>
-                  <div class="plan-price">
-                    <p class="price-main"><strong>829 kr</strong>/md.</p>
-                    <p class="price-sub">Første måned <strong>79 kr.</strong></p>
-                    <p class="price-renew">Fornyes automatisk.</p>
-                  </div>
-                  <ul class="feature-list">
-                    <li class="included">Papiravisen levert hjem mandag til lørdag</li>
                     <li class="included">Tilgang til alt på bt.no</li>
                     <li class="included">Ekstra bruker</li>
                     <li class="included">Dagens avis som e-avis</li>
@@ -362,20 +367,7 @@
           </div>
         </div>
       </section>
-
-      <!-- ANDRE TILBUD -->
-      <section class="other" aria-labelledby="other-title">
-        <div class="wrapper">
-          <h2 id="other-title" class="section-head section-head-small">Andre tilbud</h2>
-          <ul class="other-list">
-            <li><a class="link-arrow" href="https://kampanje.bt.no/Fulltilgang-NYT">Full tilgang og The New York
-                Times</a></li>
-            <li><a class="link-arrow" href="https://bedrift.schibsted.no">Abonnement for bedrifter</a></li>
-          </ul>
-        </div>
-      </section>
     </main>
-
     <!-- FOOTER -->
     <footer class="footer">
       <div class="wrapper">
