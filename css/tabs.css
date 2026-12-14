@@ -1,0 +1,83 @@
+/* =========================================================
+   TABS – Digitalt / Med papiravis
+   Radioknappene ligger foran .tabs og panelene i HTML,
+   så vi kan bruke ~ for å vise riktig panel.
+   ========================================================= */
+
+.products {
+  padding: 1.5rem 0 2.5rem;
+}
+
+/* overskrift og hjelpetekst over fanene */
+.products .section-head {
+  padding-top: 0;
+  border-top: none;
+}
+
+.products-hint {
+  margin-bottom: 1rem;
+  font-size: var(--text-small);
+  color: var(--ink-light);
+}
+
+.tab-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 1.25rem;
+  padding: 4px;
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem;
+  font-weight: 600;
+  color: var(--ink-light);
+  border-radius: 2px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tab:hover {
+  color: var(--navy);
+}
+
+/* valgt fane */
+#tab-digital:checked ~ .tabs .tab-digital,
+#tab-paper:checked ~ .tabs .tab-paper {
+  color: var(--white);
+  background-color: var(--navy);
+}
+
+#tab-digital:focus-visible ~ .tabs .tab-digital,
+#tab-paper:focus-visible ~ .tabs .tab-paper {
+  box-shadow: var(--focus);
+}
+
+/* vis riktig panel */
+#tab-digital:checked ~ .panel-paper,
+#tab-paper:checked ~ .panel-digital {
+  display: none;
+}
+
+.panel-intro {
+  margin-bottom: 1.25rem;
+  color: var(--ink-light);
+}
+
+@media (min-width: 40rem) {
+  .tabs {
+    max-width: 24rem;
+  }
+}

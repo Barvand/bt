@@ -1,0 +1,394 @@
+/* =========================================================
+   PLANS – valgbare abonnementskort
+
+   To tilstander som holdes adskilt:
+   - ANBEFALT (Standard): blått banner, lys blå bakgrunn, blå ramme.
+     Står alltid, uansett hva som er valgt.
+   - VALGT: mørkeblå ring rundt kortet og fylt radioprikk.
+
+   Mobil: kompakte kort. Bare valgt kort viser hele fordelslisten.
+   Desktop: tre kolonner med felles rader (subgrid).
+   ========================================================= */
+
+.picker {
+  min-width: 0;
+  border: none;
+}
+
+.picker-hint {
+  margin-bottom: 1rem;
+  font-size: var(--text-small);
+  color: var(--ink-light);
+}
+
+.plans {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* ingen banner i papirfanen */
+/* plass til "Anbefalt"-banneret over Standard */
+.panel-digital .plans {
+  margin-top: 1.5rem;
+}
+
+/* KORT */
+.plan-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1rem 1rem 1rem 3rem;
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}
+
+.plan-card:hover {
+  border-color: var(--line-dark);
+}
+
+.plan-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* radioprikk */
+.plan-card::before {
+  content: "";
+  position: absolute;
+  top: 1.125rem;
+  left: 1rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: var(--white);
+  border: 2px solid var(--line-dark);
+  border-radius: 50%;
+}
+
+/* ANBEFALT – Standard: banner og blå ramme, uansett hva som er valgt */
+.plan-standard {
+  border-color: var(--blue);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.plan-standard:hover {
+  border-color: var(--blue);
+}
+
+.plan-banner {
+  position: absolute;
+  bottom: 100%;
+  left: -1px;
+  right: -1px;
+  padding: 0.25rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--white);
+  background-color: var(--blue);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* VALGT – mørk ramme og fylt prikk følger valget, kortet er hvitt */
+.plan-card:has(.plan-radio:checked) {
+  box-shadow: 0 0 0 2px var(--navy), var(--card-shadow);
+}
+
+.plan-card:has(.plan-radio:checked)::before {
+  border-color: var(--navy);
+  background: radial-gradient(var(--navy) 45%, transparent 50%);
+}
+
+.plan-card:has(.plan-radio:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+/* hele kortet er klikkbart via label::after */
+.plan-name label {
+  cursor: pointer;
+}
+
+.plan-card {
+  cursor: pointer;
+}
+
+/* klikkflaten ligger øverst, over fordelslisten og prisen,
+   så et klikk hvor som helst på kortet velger det */
+.plan-name label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* "Flere nyhetskilder" må fortsatt kunne åpnes */
+.plan-card details {
+  position: relative;
+  z-index: 3;
+}
+
+/* NAVN */
+.plan-name {
+  font-size: 1.375rem;
+}
+
+.plan-for {
+  margin-top: -0.375rem;
+  color: var(--ink-light);
+}
+
+/* PRIS – index.html (variant A) har introprisen størst,
+   variant-b.html har månedsprisen størst. Ellers er filene like. */
+.plan-price {
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+/* 25–29 år: rabattpris med gammel pris overstreket.
+   Bryteren #u30 ligger i kassen under kortene. */
+.panel-digital:has(#u30:checked) .no-u30,
+.panel-digital:not(:has(#u30:checked)) .with-u30 {
+  display: none;
+}
+
+.plan-price s {
+  font-weight: 400;
+  color: var(--ink-light);
+}
+
+.plan-price .with-u30 strong {
+  color: var(--green);
+}
+
+.price-main {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.price-main strong {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-sub {
+  margin-top: 0.125rem;
+  font-size: 0.9375rem;
+}
+
+.price-renew {
+  font-size: var(--text-small);
+  color: var(--ink-light);
+}
+
+/* PRISFORSKJELL */
+.plan-delta {
+  font-size: var(--text-small);
+  color: var(--ink-light);
+}
+
+.plan-delta strong {
+  color: var(--ink);
+}
+
+/* FORDELSLISTER – på mobil bare for valgt kort */
+.feature-list {
+  display: none;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.plan-radio:checked ~ .feature-list {
+  display: block;
+}
+
+.feature-list li {
+  position: relative;
+  padding: 0.1875rem 0 0.1875rem 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.feature-list li::before {
+  position: absolute;
+  top: 0.1875rem;
+  left: 0;
+  width: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.feature-list .included::before {
+  content: "✓";
+  color: var(--blue);
+}
+
+.feature-list .excluded {
+  color: var(--muted);
+}
+
+.feature-list .excluded::before {
+  content: "–";
+  color: var(--muted);
+}
+
+.feature-list .optional {
+  color: var(--ink-light);
+}
+
+.feature-list .optional::before {
+  content: "+";
+  color: var(--blue);
+}
+
+/* e-avis valgt: tillegget blir en hake på valgt kort */
+.panel-digital:has(#eavis:checked)
+  .plan-card:has(.plan-radio:checked)
+  .optional {
+  color: var(--ink);
+}
+
+.panel-digital:has(#eavis:checked)
+  .plan-card:has(.plan-radio:checked)
+  .optional::before {
+  content: "✓";
+}
+
+/* FLERE NYHETSKILDER – lukket som standard */
+.plan-more {
+  border-top: 1px solid var(--line);
+}
+
+.plan-more:empty {
+  display: none;
+}
+
+.plan-more summary {
+  font-size: 0.9375rem;
+}
+
+.brand-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.brand-list li {
+  padding: 0.125rem 0.5rem;
+  font-size: var(--text-small);
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+/* =========================================================
+   MOBIL OG NETTBRETT – kompakt pris: andre og tredje linje
+   står på samme linje ("Deretter 299 kr/md. Fornyes automatisk.")
+   ========================================================= */
+@media (max-width: 59.99rem) {
+  .price-sub,
+  .price-renew {
+    display: inline;
+  }
+
+  .price-sub::after {
+    content: " ";
+  }
+}
+
+/* =========================================================
+   NETTBRETT
+   ========================================================= */
+@media (min-width: 40rem) {
+  .plans-two {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+}
+
+/* =========================================================
+   DESKTOP – Basis, Standard, Full tilgang side om side
+   ========================================================= */
+@media (min-width: 60rem) {
+  .plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .plans-two {
+    grid-template-columns: repeat(2, minmax(0, 24rem));
+  }
+
+  .plan-basis {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .plan-standard {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .plan-full {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  /* kortet stables igjen, prikken flyttes opp til høyre */
+  .plan-card {
+    grid-template-columns: 1fr;
+    gap: 0.625rem;
+    padding: 1.25rem 1.5rem 1.25rem;
+  }
+
+  .plan-card::before {
+    top: 1.375rem;
+    left: auto;
+    right: 1.25rem;
+  }
+
+  .plan-name {
+    padding-right: 2rem;
+    font-size: 1.625rem;
+  }
+
+  .plan-price {
+    padding-top: 0.75rem;
+  }
+
+  .price-main strong {
+    font-size: 2.25rem;
+  }
+
+  /* alle fordeler synlige på desktop */
+  .feature-list {
+    display: block;
+  }
+
+  /* navn, pris, forskjell og fordeler på samme linje i alle kort */
+  @supports (grid-template-rows: subgrid) {
+    .plans:not(.plans-two) {
+      grid-template-rows: repeat(6, auto);
+    }
+
+    .plans:not(.plans-two) .plan-card {
+      grid-row: 1 / span 6;
+      grid-template-rows: subgrid;
+      row-gap: 0.625rem;
+    }
+
+    .plans:not(.plans-two) .plan-more:empty {
+      display: block;
+      border: none;
+    }
+  }
+}

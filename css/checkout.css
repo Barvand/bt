@@ -1,0 +1,248 @@
+/* =========================================================
+   CHECKOUT – én knapp for valgt abonnement
+
+   Hver variant (oppsummering og knapp) har en .show-...-klasse.
+   Alle er skjult, og :has() viser den som passer valget
+   (abonnement + e-avis). Knappen sender riktig produktkode.
+   ========================================================= */
+
+/* display: contents gjør at baren kan "sticke" innenfor hele panelet,
+   ikke bare innenfor .checkout */
+.checkout {
+  display: contents;
+}
+
+.checkout > * {
+  margin-top: 0.75rem;
+}
+
+.checkout > :first-child {
+  margin-top: 1.25rem;
+}
+
+/* E-AVIS */
+.checkout-eavis {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9375rem;
+  background-color: var(--paper);
+  border-radius: var(--radius);
+}
+
+.checkout-eavis label {
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* gjør tydelig at e-avis koster ekstra */
+.checkout-eavis small {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--ink-light);
+}
+
+/* 25–29 ÅR – bryter (samme stil som e-avis), bare for Basis og Standard */
+.checkout-u30-na {
+  display: none;
+  padding: 0.75rem;
+  font-size: var(--text-small);
+  color: var(--muted);
+  background-color: var(--paper);
+  border-radius: var(--radius);
+}
+
+.panel-digital:has(#pick-full:checked) .checkout-u30 {
+  display: none;
+}
+
+.panel-digital:has(#pick-full:checked) .checkout-u30-na {
+  display: block;
+}
+
+/* 15–24 ÅR – BT U25, lys grønn linje med egen aktiver-knapp */
+.checkout-u25 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  font-size: 0.9375rem;
+  background-color: var(--green-light);
+  border: 1px solid var(--green-line);
+  border-radius: var(--radius);
+}
+
+.checkout-u25 small {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ink-light);
+}
+
+.checkout-u25 .btn {
+  flex: none;
+}
+
+.checkout-eavis-na {
+  display: none;
+  padding: 0.75rem;
+  font-size: var(--text-small);
+  color: var(--muted);
+  background-color: var(--paper);
+  border-radius: var(--radius);
+}
+
+.panel-digital:has(#pick-basis:checked) .checkout-eavis:not(.checkout-u30) {
+  display: none;
+}
+
+.panel-digital:has(#pick-basis:checked) .checkout-eavis-na {
+  display: block;
+}
+
+/* OPPSUMMERING + KNAPP – fast nederst på skjermen på mobil */
+.checkout-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 -4px 12px rgba(13, 26, 46, 0.08);
+}
+
+.checkout-summary {
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.checkout-summary s {
+  color: var(--ink-light);
+}
+
+.checkout-summary small {
+  display: block;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.checkout-note {
+  font-size: var(--text-small);
+  color: var(--ink-light);
+}
+
+.checkout-note strong {
+  color: var(--ink);
+}
+
+/* OPPSUMMERING OG KNAPP FOR VALGT ABONNEMENT
+   Alle .show-... (tekst) og .go-... (knapper) er skjult.
+   :has() viser den som passer valget: abonnement + e-avis + 25–29 år. */
+.checkout [class*="show-"],
+.checkout [class*="go-"] {
+  display: none;
+}
+
+/* Oppsummering */
+.panel-digital:has(#pick-basis:checked):not(:has(#u30:checked)) .show-basis,
+.panel-digital:has(#pick-basis:checked):has(#u30:checked) .show-basis-u30,
+.panel-digital:has(#pick-standard:checked):not(:has(#eavis:checked)):not(
+    :has(#u30:checked)
+  )
+  .show-standard,
+.panel-digital:has(#pick-standard:checked):not(:has(#eavis:checked)):has(
+    #u30:checked
+  )
+  .show-standard-u30,
+.panel-digital:has(#pick-standard:checked):has(#eavis:checked):not(
+    :has(#u30:checked)
+  )
+  .show-standard-eavis,
+.panel-digital:has(#pick-standard:checked):has(#eavis:checked):has(#u30:checked)
+  .show-standard-eavis-u30,
+.panel-digital:has(#pick-full:checked):not(:has(#eavis:checked)) .show-full,
+.panel-digital:has(#pick-full:checked):has(#eavis:checked) .show-full-eavis,
+.panel-paper:not(:has(.plan-radio:checked)) .show-none,
+.panel-paper:has(#pick-weekend:checked) .show-weekend,
+.panel-paper:has(#pick-week:checked) .show-week {
+  display: block;
+}
+
+/* Knapp – riktig produktkode og tekst */
+.panel-digital:has(#pick-basis:checked) .go-basis,
+.panel-digital:has(#pick-standard:checked):not(:has(#eavis:checked))
+  .go-standard,
+.panel-digital:has(#pick-standard:checked):has(#eavis:checked)
+  .go-standard-eavis,
+.panel-digital:has(#pick-full:checked):not(:has(#eavis:checked)) .go-full,
+.panel-digital:has(#pick-full:checked):has(#eavis:checked) .go-full-eavis,
+.panel-paper:has(#pick-weekend:checked) .go-weekend,
+.panel-paper:has(#pick-week:checked) .go-week {
+  display: flex;
+}
+
+/* nettbrett: oppsummering og knapp på én linje
+   (på mobil står knappen under, så den lange knappteksten får plass) */
+@media (min-width: 40rem) {
+  .checkout-bar {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .checkout-bar .btn {
+    min-width: 14rem;
+  }
+}
+
+/* =========================================================
+   DESKTOP – oppsummering og knapp på én linje
+   ========================================================= */
+@media (min-width: 60rem) {
+  .checkout > :first-child {
+    margin-top: 1.5rem;
+  }
+
+  .checkout-bar {
+    position: static;
+    grid-template-columns: 1fr minmax(14rem, auto);
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 1.5rem;
+    box-shadow: none;
+  }
+
+  .checkout-summary {
+    font-size: 1.0625rem;
+  }
+
+  .checkout-eavis,
+  .checkout-eavis-na,
+  .checkout-u30-na {
+    justify-self: start;
+  }
+
+  .checkout-u25 {
+    justify-self: start;
+    gap: 2rem;
+  }
+}
+
+/* Eldre nettlesere uten :has() – vis alle valg, så ingen står uten knapp */
+@supports not selector(:has(*)) {
+  .checkout [class*="go-"] {
+    display: flex;
+  }
+
+  /* bryteren for 25–29 år virker ikke uten :has(), så den og rabattprisene skjules */
+  .checkout-u30,
+  .with-u30 {
+    display: none;
+  }
+}

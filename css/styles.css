@@ -1,0 +1,18 @@
+/* =========================================================
+   BERGENS TIDENDE – BLI ABONNENT (V3)
+   Hovedfil. Hver del av siden har sin egen fil.
+   Rekkefølgen betyr noe: base først, så seksjonene ovenfra og ned.
+   ========================================================= */
+
+@import url("fonts.css"); /* BT-font: GT America BT */
+@import url("base.css"); /* variabler, reset, felles klasser */
+@import url("buttons.css"); /* knapper, lenker og utvidbare seksjoner */
+@import url("header.css"); /* toppmeny og logo */
+@import url("tabs.css"); /* Digitalt / Med papiravis */
+@import url("plans.css"); /* valgbare abonnementskort */
+@import url("checkout.css"); /* én knapp for valgt abonnement */
+@import url("switch.css"); /* e-avis-bryter */
+@import url("compare.css"); /* sammenligningstabell */
+@import url("why.css"); /* Hva betaler du for? + andre tilbud */
+@import url("footer.css"); /* bunntekst */
+@import url("demo.css");       /* prototype: bytt mellom A og B */

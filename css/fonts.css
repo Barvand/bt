@@ -1,0 +1,18 @@
+/* BT-FONT – GT America BT, samme sans-serif som bt.no, lastet fra BTs CDN.
+   Brukes til all tekst. Fonten er lisensiert av BT. Inter brukes hvis den ikke lastes. */
+
+@font-face {
+  font-family: "GT America BT";
+  font-weight: 400;
+  src: url("https://cdn.bt.no/rnd/fonts/GT-America-BT-Standard-Regular.woff2")
+    format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GT America BT";
+  font-weight: 700;
+  src: url("https://cdn.bt.no/rnd/fonts/GT-America-BT-Standard-Bold.woff2")
+    format("woff2");
+  font-display: swap;
+}

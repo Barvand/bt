@@ -1,0 +1,25 @@
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+  padding: 1.5rem 0 2rem;
+  font-size: var(--text-small);
+  text-align: center;
+  color: var(--ink-light);
+  border-top: 1px solid var(--line);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  color: var(--ink-light);
+}

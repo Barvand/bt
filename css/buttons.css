@@ -1,0 +1,109 @@
+/* =========================================================
+   BUTTONS – knapper, lenker og utvidbare seksjoner
+   ========================================================= */
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  border: 2px solid var(--blue);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.btn-primary {
+  color: var(--white);
+  background-color: var(--blue);
+}
+
+.btn-primary:hover {
+  background-color: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+
+.btn-secondary {
+  color: var(--blue);
+  background-color: var(--white);
+}
+
+.btn-secondary:hover {
+  background-color: var(--blue-light);
+}
+
+.btn-small {
+  min-height: 44px;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+}
+
+/* BT U25 – lysegrønn som BTs ungdomstilbud, svart tekst */
+.btn-youth {
+  color: var(--ink);
+  background-color: var(--lime);
+  border-color: var(--lime);
+}
+
+.btn-youth:hover {
+  background-color: var(--lime-dark);
+  border-color: var(--lime-dark);
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.link-arrow::after {
+  content: "→";
+  margin-left: 0.35em;
+}
+
+/* Utvidbare seksjoner (<details>) */
+details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+  list-style: none;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* pil */
+details summary::after {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+}
+
+details[open] > summary::after {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}
