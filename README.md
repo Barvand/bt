@@ -14,10 +14,10 @@ Jeg har også laget to varianter av prisvisningen for å undersøke om måten pr
 
 ## Se prototypen
 
-| Variant | Beskrivelse |
-| --- | --- |
-| [Variant A](./index.html) | Introduksjonstilbudet fremheves. |
-| [Variant B](./variant-b.html) | Ordinær månedspris fremheves. |
+| Variant                       | Beskrivelse                      |
+| ----------------------------- | -------------------------------- |
+| [Variant A](./index.html)     | Introduksjonstilbudet fremheves. |
+| [Variant B](./variant-b.html) | Ordinær månedspris fremheves.    |
 
 Åpne `index.html` i en moderne nettleser, eller bruk en lokal utviklingsserver, for eksempel Live Server i VS Code. Ingen installasjon av avhengigheter eller byggeprosess er nødvendig.
 
@@ -31,17 +31,17 @@ Det betyr ikke nødvendigvis at denne aldersgruppen utgjør flertallet av besøk
 
 ## Designvalg og begrunnelse
 
-| Designvalg | Begrunnelse |
-| --- | --- |
-| **Tydeligere produkthierarki** | Standard fremheves med et blått anbefalingsbanner og er forhåndsvalgt. Målet er å gi kunden et naturlig utgangspunkt uten å begrense valgfriheten. |
-| **Standard i midten på desktop** | Plasseringen mellom Basis og Full tilgang gjør det enklere å vurdere Standard som et alternativ mellom lav pris og flere fordeler. Dette bygger på hypotesen om kompromisseffekten. |
-| **Tydelige prisforskjeller** | Kunden ser hva en oppgradering koster og hva den gir: 70 kr mer per måned fra Basis til Standard, og 80 kr mer fra Standard til Full tilgang, før eventuelle rabatter og tillegg. |
-| **Én tydelig kjøpsknapp** | Kunden velger abonnement, konfigurerer eventuelle tillegg og går videre. Knappen og prisoppsummeringen følger valget. Målet er å gjøre neste steg tydeligere. |
-| **Separate tilleggsvalg** | E-avis og aldersrabatt er skilt fra produktkortene for å gjøre hovedvalget enklere. Betalte tillegg er ikke forhåndsvalgt. |
-| **Gradvis visning av informasjon** | På mobil vises de viktigste produktforskjellene og prisene først. Utfyllende fordeler, nyhetskilder og sammenligning kan vises ved behov. |
-| **Synlige ungdomstilbud** | BT U25 og rabatten for 25–29-åringer er plassert nær kjøpshandlingen, slik at relevante tilbud er lettere å oppdage. |
-| **Tydelig prisinformasjon** | Både introduksjonspris, ordinær månedspris og automatisk fornyelse vises i begge varianter. Kunden skal vite hva abonnementet koster etter tilbudsperioden. |
-| **Gjenkjennelig visuelt uttrykk** | BTs lyseblå bakgrunn, blå aksentfarge og redaksjonelle typografi er videreført. Jeg ønsket å modernisere kjøpsopplevelsen uten å endre merkevarens identitet. |
+| Designvalg                         | Begrunnelse                                                                                                                                                                         |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tydeligere produkthierarki**     | Standard fremheves med et blått anbefalingsbanner og er forhåndsvalgt. Målet er å gi kunden et naturlig utgangspunkt uten å begrense valgfriheten.                                  |
+| **Standard i midten på desktop**   | Plasseringen mellom Basis og Full tilgang gjør det enklere å vurdere Standard som et alternativ mellom lav pris og flere fordeler. Dette bygger på hypotesen om kompromisseffekten. |
+| **Tydelige prisforskjeller**       | Kunden ser hva en oppgradering koster og hva den gir: 70 kr mer per måned fra Basis til Standard, og 80 kr mer fra Standard til Full tilgang, før eventuelle rabatter og tillegg.   |
+| **Én tydelig kjøpsknapp**          | Kunden velger abonnement, konfigurerer eventuelle tillegg og går videre. Knappen og prisoppsummeringen følger valget. Målet er å gjøre neste steg tydeligere.                       |
+| **Separate tilleggsvalg**          | E-avis og aldersrabatt er skilt fra produktkortene for å gjøre hovedvalget enklere. Betalte tillegg er ikke forhåndsvalgt.                                                          |
+| **Gradvis visning av informasjon** | På mobil vises de viktigste produktforskjellene og prisene først. Utfyllende fordeler, nyhetskilder og sammenligning kan vises ved behov.                                           |
+| **Synlige ungdomstilbud**          | BT U25 og rabatten for 25–29-åringer er plassert nær kjøpshandlingen, slik at relevante tilbud er lettere å oppdage.                                                                |
+| **Tydelig prisinformasjon**        | Både introduksjonspris, ordinær månedspris og automatisk fornyelse vises i begge varianter. Kunden skal vite hva abonnementet koster etter tilbudsperioden.                         |
+| **Gjenkjennelig visuelt uttrykk**  | BTs lyseblå bakgrunn, blå aksentfarge og redaksjonelle typografi er videreført. Jeg ønsket å modernisere kjøpsopplevelsen uten å endre merkevarens identitet.                       |
 
 Anbefalingen av Standard er inspirert av produktfordelingen i caseoppgaven. Det er ikke dokumentert at Standard er det mest lønnsomme abonnementet eller det beste valget for alle. Anbefalt og valgt abonnement har derfor egne visuelle markeringer, og kunden kan enkelt velge et annet produkt.
 
@@ -57,11 +57,11 @@ På desktop vises Basis, Standard og Full tilgang side om side. CSS Grid og `sub
 
 ## To prisvarianter
 
-| | Variant A – Introduksjonspris | Variant B – Ordinær pris |
-| --- | --- | --- |
-| Hovedpris (Standard) | **1 kr første måned** | **299 kr/md.** |
-| Sekundær pris | Deretter 299 kr/md. | Første måned 1 kr. |
-| Hypotese | Lav introduksjonspris kan senke terskelen for kjøp. | Tydeligere ordinær pris kan bidra til riktigere prisforventninger og flere fornyelser. |
+|                      | Variant A – Introduksjonspris                       | Variant B – Ordinær pris                                                               |
+| -------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Hovedpris (Standard) | **1 kr første måned**                               | **299 kr/md.**                                                                         |
+| Sekundær pris        | Deretter 299 kr/md.                                 | Første måned 1 kr.                                                                     |
+| Hypotese             | Lav introduksjonspris kan senke terskelen for kjøp. | Tydeligere ordinær pris kan bidra til riktigere prisforventninger og flere fornyelser. |
 
 Produkter, priser, tilbud, anbefaling, kjøpsflyt og øvrig design er ment å være identiske. Kun prisens visuelle plassering og fremheving varierer. Begge variantene viser de samme prisvilkårene.
 
@@ -71,12 +71,12 @@ Jeg ville først gjennomført en kort brukertest på mobil og desktop for å und
 
 Deretter ville jeg testet redesignet mot dagens landingsside, og sammenlignet de to nye prisvariantene for å isolere effekten av prisvisningen. Ved tilstrekkelig trafikk kan dette gjennomføres som en A/B/C-test. Alternativt kan det gjennomføres som to separate A/B-tester. I en direkte test av de to nye variantene ville jeg fordelt besøkende tilfeldig 50/50, med stabil gruppetilhørighet.
 
-| Måleparameter | Hva ønsker jeg å undersøke? |
-| --- | --- |
-| Konverteringsrate | Fullførte betalte abonnement per besøkende i testgruppen. |
-| Fullføringsrate i kjøpsprosessen | Hvor mange som fullfører etter å ha startet bestillingen. |
-| Produktfordeling | Om designet påvirker hvilke abonnementer som velges. |
-| Tidlige oppsigelser og første fornyelse | Om kundene fortsetter etter introduksjonsperioden. |
+| Måleparameter                                  | Hva ønsker jeg å undersøke?                                                         |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Konverteringsrate                              | Fullførte betalte abonnement per besøkende i testgruppen.                           |
+| Fullføringsrate i kjøpsprosessen               | Hvor mange som fullfører etter å ha startet bestillingen.                           |
+| Produktfordeling                               | Om designet påvirker hvilke abonnementer som velges.                                |
+| Tidlige oppsigelser og første fornyelse        | Om kundene fortsetter etter introduksjonsperioden.                                  |
 | Inntekt per besøkende etter 30, 60 og 90 dager | Hvilken variant som skaper størst inntekt over tid, også når besøkende ikke kjøper. |
 
 BT U25-aktiveringer rapporteres separat fra betalte abonnementer. Mobil og desktop kan også analyseres hver for seg dersom datagrunnlaget er tilstrekkelig.
