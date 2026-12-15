@@ -17,8 +17,8 @@
   --line: #d5dae2;
   --line-dark: #9aa4b2;
   --green: #1f4d0f; /* rabatt og ungdom, 9:1 mot hvit */
-  --lime: #96e539;           /* BT U25-knapp */
-  --lime-dark: #84d126;      /* hover på U25-knapp */
+  --lime: #96e539; /* BT U25-knapp */
+  --lime-dark: #84d126; /* hover på U25-knapp */
   --green-light: #e8f5dc;
   --green-line: #9fcf78;
 
@@ -34,7 +34,8 @@
   --h2: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
   --radius: 4px;
   --button-radius: 8px; /* samme som bt.no (--button-border-radius) */
-  --card-shadow: 0 1px 2px rgba(13, 26, 46, 0.06), 0 4px 14px rgba(13, 26, 46, 0.08);
+  --card-shadow:
+    0 1px 2px rgba(13, 26, 46, 0.06), 0 4px 14px rgba(13, 26, 46, 0.08);
   --focus: 0 0 0 3px var(--white), 0 0 0 5px var(--blue);
 }
 

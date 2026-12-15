@@ -11,6 +11,8 @@
 /* overskrift og hjelpetekst over fanene */
 .products .section-head {
   padding-top: 0;
+  /* krymper med skjermbredden så overskriften holder seg på én linje på mobil */
+  font-size: min(var(--h2), calc((100vw - 2.5rem) / 18.5));
   border-top: none;
 }
 

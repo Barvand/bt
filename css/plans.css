@@ -101,7 +101,9 @@
 
 /* VALGT – mørk ramme og fylt prikk følger valget, kortet er hvitt */
 .plan-card:has(.plan-radio:checked) {
-  box-shadow: 0 0 0 2px var(--navy), var(--card-shadow);
+  box-shadow:
+    0 0 0 2px var(--navy),
+    var(--card-shadow);
 }
 
 .plan-card:has(.plan-radio:checked)::before {
